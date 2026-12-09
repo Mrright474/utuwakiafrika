@@ -18,7 +18,8 @@ import OrgOverviewTab from '@/components/admin/OrgOverviewTab';
 import GanttTimeline from '@/components/admin/GanttTimeline';
 import MfaSettings from '@/components/admin/MfaSettings';
 import DonationsTab from '@/components/admin/DonationsTab';
-import { HandCoins } from 'lucide-react';
+import FieldReportsTab from '@/components/admin/FieldReportsTab';
+import { HandCoins, ClipboardList } from 'lucide-react';
 import { Shield } from 'lucide-react';
 
 const formatDate = (dateString: string) => {
@@ -146,7 +147,7 @@ const NewAdmin = () => {
             </div>
           ) : (
             <Tabs value={activeTab} onValueChange={(v) => { setActiveTab(v); if (v !== 'workplan') setSelectedProjectId(null); }} className="w-full">
-              <TabsList className="grid w-full grid-cols-12 mb-8">
+              <TabsList className="grid w-full grid-cols-13 mb-8">
                 <TabsTrigger value="overview">
                   <LayoutDashboard className="mr-1 h-4 w-4" />
                   <span className="hidden lg:inline">Overview</span>
@@ -187,6 +188,10 @@ const NewAdmin = () => {
                   <ListTodo className="mr-1 h-4 w-4" />
                   <span className="hidden lg:inline">Workplan</span> ({tasks.length})
                 </TabsTrigger>
+                <TabsTrigger value="field-reports">
+                  <ClipboardList className="mr-1 h-4 w-4" />
+                  Field Reports
+                </TabsTrigger>
                 <TabsTrigger value="donations">
                   <HandCoins className="mr-1 h-4 w-4" />
                   <span className="hidden lg:inline">Donations</span>
@@ -197,6 +202,9 @@ const NewAdmin = () => {
                 </TabsTrigger>
               </TabsList>
 
+              <TabsContent value="field-reports">
+                <FieldReportsTab />
+              </TabsContent>
               <TabsContent value="donations">
                 <DonationsTab />
               </TabsContent>

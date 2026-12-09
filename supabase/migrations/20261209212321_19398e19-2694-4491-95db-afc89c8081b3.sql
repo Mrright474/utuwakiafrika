@@ -1,0 +1,1 @@
+CREATE POLICY "admins read unp_field_reports" ON public.unp_field_reports FOR SELECT TO authenticated USING (public.has_role(auth.uid(), 'admin'));
