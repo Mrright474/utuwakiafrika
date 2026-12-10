@@ -32,14 +32,7 @@ const FieldReportsTab: React.FC = () => {
   }, [qc]);
 
   const exportCsv = () =>
-    exportToCSV(reports as any[], [
-      { key: 'report_date', label: 'Date' }, { key: 'title', label: 'Title' },
-      { key: 'submitted_by', label: 'Submitted by' }, { key: 'district', label: 'District' },
-      { key: 'village', label: 'Village' }, { key: 'latitude', label: 'Latitude' },
-      { key: 'longitude', label: 'Longitude' }, { key: 'findings', label: 'Findings' },
-      { key: 'challenges', label: 'Challenges' }, { key: 'recommendations', label: 'Recommendations' },
-      { key: 'created_at', label: 'Saved at' },
-    ] as any, 'field-reports');
+    exportToCSV(reports, ['report_date','title','submitted_by','district','village','latitude','longitude','findings','challenges','recommendations','created_at'], 'field-reports');
 
   return (
     <Card>
