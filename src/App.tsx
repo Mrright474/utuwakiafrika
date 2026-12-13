@@ -60,6 +60,9 @@ const ImpactPage = lazyRetry(() => import("./pages/ImpactPage"));
 const SuccessStoriesPage = lazyRetry(() => import("./pages/SuccessStories"));
 const ContactPage = lazyRetry(() => import("./pages/ContactPage"));
 const Donate = lazyRetry(() => import("./pages/Donate"));
+const DonorAuth = lazyRetry(() => import("./pages/DonorAuth"));
+const DonorDashboard = lazyRetry(() => import("./pages/DonorDashboard"));
+const DonorResetPassword = lazyRetry(() => import("./pages/DonorResetPassword"));
 const Admin = lazyRetry(() => import("./pages/NewAdmin"));
 const ContentManagement = lazyRetry(() => import("./pages/Admin/ContentManagement"));
 const AdminAuth = lazyRetry(() => import("./pages/AdminAuth"));
@@ -80,6 +83,7 @@ const OfflineHarness = lazyRetry(() => import("./pages/dev/OfflineHarness"));
 
 
 import ProtectedAdminRoute from "./components/admin/ProtectedAdminRoute";
+import DonorProtectedRoute from "./components/donation/DonorProtectedRoute";
 import UnpProtectedRoute from "./components/unp/UnpProtectedRoute";
 import UnpLayout from "./components/unp/UnpLayout";
 
@@ -130,6 +134,9 @@ const App = () => {
             <Route path="/stories" element={<SuccessStoriesPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/donate" element={<Donate />} />
+            <Route path="/donors/auth" element={<DonorAuth />} />
+            <Route path="/donors/reset-password" element={<DonorResetPassword />} />
+            <Route path="/donors/dashboard" element={<DonorProtectedRoute><DonorDashboard /></DonorProtectedRoute>} />
             <Route path="/volunteers/auth" element={<VolunteerAuth />} />
             <Route path="/volunteers/dashboard" element={<VolunteerDashboard />} />
             <Route path="/admin/auth" element={<AdminAuth />} />

@@ -31,6 +31,18 @@ const DonationDetailsDialog = ({ open, onOpenChange, channel, amount, dialHref }
   const [email, setEmail] = React.useState('');
   const [note, setNote] = React.useState('');
   const [saving, setSaving] = React.useState(false);
+  const [signedInDonor, setSignedInDonor] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!open) return;
+    let active = true;
+    supabase.auth.getUser().then(({ data }) => {
+      if (!active || !data.user) return;
+      setSignedInDonor(true);
+      if (data.user.email) setEmail((current) => current || data.user!.email!);
+    });
+    return () => { active = false; };
+  }, [open]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,7 +58,9 @@ const DonationDetailsDialog = ({ open, onOpenChange, channel, amount, dialHref }
     }
 
     setSaving(true);
+    const { data: { user } } = await supabase.auth.getUser();
     const { error } = await supabase.from('donation_requests').insert({
+      donor_id: user?.id ?? null,
       donor_name: name.trim().slice(0, 100),
       phone: phone.trim().slice(0, 20),
       email: email.trim().toLowerCase().slice(0, 255) || null,
@@ -83,6 +97,9 @@ const DonationDetailsDialog = ({ open, onOpenChange, channel, amount, dialHref }
             {channel
               ? `Confirm your details, then we'll open ${channel.name} with UGX ${formatAmount(amount)} ready to send.`
               : ''}
+            {signedInDonor && (
+              <span className="mt-1 block text-utu-green">This donation will appear in your donor dashboard.</span>
+            )}
           </DialogDescription>
         </DialogHeader>
 

@@ -1,9 +1,11 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
 import DonationForm from '@/components/donation/DonationForm';
 import MobileMoneyDonate from '@/components/donation/MobileMoneyDonate';
-import { Heart, Users, Globe, Sparkles } from 'lucide-react';
+import { Heart, Users, Globe, Sparkles, LayoutDashboard } from 'lucide-react';
 import SEO from '@/components/seo/SEO';
+import { Button } from '@/components/ui/button';
 
 const Donate = () => {
   return (
@@ -80,6 +82,16 @@ const Donate = () => {
                 showing exactly how your Ubuntu spirit is transforming lives across African communities.
               </p>
             </div>
+          </div>
+
+          <div className="mx-auto mb-10 flex max-w-4xl flex-col items-center justify-between gap-4 rounded-2xl border border-utu-green/20 bg-utu-green/5 p-5 sm:flex-row">
+            <div>
+              <h2 className="font-semibold text-utu-black">Already giving with Ubuntu?</h2>
+              <p className="mt-1 text-sm text-utu-gray">Sign in to see your donations, reports, and confirmation status.</p>
+            </div>
+            <Button asChild variant="outline" className="shrink-0">
+              <Link to="/donors/dashboard"><LayoutDashboard className="mr-2 h-4 w-4" />Open donor dashboard</Link>
+            </Button>
           </div>
 
           <MobileMoneyDonate />

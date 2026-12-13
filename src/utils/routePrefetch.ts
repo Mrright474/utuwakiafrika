@@ -9,6 +9,8 @@ const routeImports: Record<string, () => Promise<any>> = {
   '/stories': () => import('@/pages/SuccessStories'),
   '/contact': () => import('@/pages/ContactPage'),
   '/donate': () => import('@/pages/Donate'),
+  '/donors/auth': () => import('@/pages/DonorAuth'),
+  '/donors/dashboard': () => import('@/pages/DonorDashboard'),
   '/communities': () => import('@/pages/Communities'),
   '/volunteers/auth': () => import('@/pages/VolunteerAuth'),
 };

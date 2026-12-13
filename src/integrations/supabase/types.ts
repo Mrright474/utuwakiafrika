@@ -158,6 +158,7 @@ export type Database = {
           amount: number
           created_at: string
           currency: string
+          donor_id: string | null
           donor_name: string
           email: string | null
           id: string
@@ -173,6 +174,7 @@ export type Database = {
           amount: number
           created_at?: string
           currency?: string
+          donor_id?: string | null
           donor_name: string
           email?: string | null
           id?: string
@@ -187,6 +189,7 @@ export type Database = {
           amount?: number
           created_at?: string
           currency?: string
+          donor_id?: string | null
           donor_name?: string
           email?: string | null
           id?: string
@@ -195,6 +198,37 @@ export type Database = {
           provider?: string
           status?: string
           status_updated_at?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      donor_reports: {
+        Row: {
+          created_at: string
+          details: string
+          donor_id: string
+          id: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          details: string
+          donor_id: string
+          id?: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          details?: string
+          donor_id?: string
+          id?: string
+          status?: string
+          title?: string
           updated_at?: string
         }
         Relationships: []
