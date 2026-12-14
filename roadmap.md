@@ -9,5 +9,5 @@
 # Donate page and MTN MoMo
 
 - [ ] Organize the Donate page around one mobile-money flow and donor tracking.
-- [ ] Connect approved live MTN Collections — waiting for securely supplied credentials and merchant country confirmation.
-- [ ] Verify MTN payment initiation and confirmation — requires configured live credentials and an authorized test payment.
+- [ ] Connect live MTN Collections for Uganda — supplied subscription is Remittances; waiting for Collections entitlement and replacement credentials via secure form.
+- [ ] Verify MTN payment initiation and confirmation — requires configured Collections credentials and an authorized test payment.
