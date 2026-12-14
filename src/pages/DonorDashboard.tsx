@@ -40,10 +40,11 @@ const DonorDashboard = () => {
     queryKey: ['donor-donations', user?.id],
     enabled: !!user,
     queryFn: async () => {
+      if (!user) throw new Error('Please sign in again.');
       const { data, error } = await supabase
         .from('donation_requests')
         .select('id, amount, currency, provider, note, status, created_at, status_updated_at')
-        .eq('donor_id', user!.id)
+        .eq('donor_id', user.id)
         .order('created_at', { ascending: false });
       if (error) throw error;
       return data;
@@ -54,10 +55,11 @@ const DonorDashboard = () => {
     queryKey: ['donor-reports', user?.id],
     enabled: !!user,
     queryFn: async () => {
+      if (!user) throw new Error('Please sign in again.');
       const { data, error } = await supabase
         .from('donor_reports')
         .select('id, title, details, status, created_at, updated_at')
-        .eq('donor_id', user!.id)
+        .eq('donor_id', user.id)
         .order('created_at', { ascending: false });
       if (error) throw error;
       return data;

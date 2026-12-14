@@ -37,9 +37,10 @@ const DonationDetailsDialog = ({ open, onOpenChange, channel, amount, dialHref }
     if (!open) return;
     let active = true;
     supabase.auth.getUser().then(({ data }) => {
-      if (!active || !data.user) return;
-      setSignedInDonor(true);
-      if (data.user.email) setEmail((current) => current || data.user!.email!);
+      if (!active) return;
+      setSignedInDonor(Boolean(data.user));
+      const accountEmail = data.user?.email;
+      if (accountEmail) setEmail((current) => current || accountEmail);
     });
     return () => { active = false; };
   }, [open]);
